@@ -15,6 +15,11 @@ namespace olimpiada_jud_2018
         public eLearning1918_start()
         {
             InitializeComponent();
+            
+        }
+
+        private void eLearning1918_start_Load(object sender, EventArgs e)
+        {
             utilizatori = Date.CitesteUtilizatori();
         }
 
@@ -46,8 +51,8 @@ namespace olimpiada_jud_2018
             if (btnManual.Text == "Manual")
             {
                 btnManual.Text = "Automat";
-                btnInainte.Enabled = true;
-                btnInapoi.Enabled = true;
+                btnInainte.Enabled = imagini.Length > 0 && indexGalerie < imagini.Length - 2;
+                btnInapoi.Enabled = imagini.Length > 0 && indexGalerie > 0;
             }
 
             else if(btnManual.Text == "Automat")
@@ -84,8 +89,8 @@ namespace olimpiada_jud_2018
             
             bool areImagini = imagini.Length > 0;
             btnInapoi.Enabled = areImagini && indexGalerie > 0;
-            btnInainte.Enabled = areImagini && indexGalerie < imagini.Length - 1;
-            progBar.Maximum = imagini.Length;
+            btnInainte.Enabled = areImagini && indexGalerie < imagini.Length - 2;
+            progBar.Maximum = imagini.Length - 1;
 
             picSlideshow.Image = Imagine();
             progBar.Value = indexGalerie + 1;
@@ -101,6 +106,6 @@ namespace olimpiada_jud_2018
         {
             indexGalerie++;
             AfiseazaGalerie();
-        }
+        }  
     }
 }

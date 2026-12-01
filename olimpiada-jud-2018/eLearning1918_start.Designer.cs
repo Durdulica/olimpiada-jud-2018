@@ -216,6 +216,7 @@
             this.Name = "eLearning1918_start";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "eLearning1918_start";
+            this.Load += new System.EventHandler(this.eLearning1918_start_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picSlideshow)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
