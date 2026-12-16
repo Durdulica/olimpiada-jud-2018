@@ -9,8 +9,9 @@ namespace olimpiada_jud_2018
 {
     public partial class eLearning1918_start : Form
     {
-        List<Utilizator> utilizatori;
-        private string[] imagini = Directory.GetFiles(Path.Combine(Application.StartupPath, "..", "..", "Resources"));
+        List<Utilizator> utilizatori = new List<Utilizator>();
+        List<Item> itemi = new List<Item>();
+        private string[] imagini = Directory.GetFiles(Path.Combine(Application.StartupPath, "imaginislideshow"));
         private int indexGalerie = 0;
         public eLearning1918_start()
         {
@@ -20,7 +21,14 @@ namespace olimpiada_jud_2018
 
         private void eLearning1918_start_Load(object sender, EventArgs e)
         {
-            utilizatori = Date.CitesteUtilizatori();
+            AfiseazaGalerie();
+            List<string> erori = new List<string>();
+            Date.Citeste(utilizatori, itemi, erori);
+
+            foreach(string er in erori)
+            {
+                MessageBox.Show(er, "Avertizare", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -41,7 +49,7 @@ namespace olimpiada_jud_2018
                 return;
             }
 
-            eLearning1918_Elev learn = new eLearning1918_Elev(u, utilizatori);
+            eLearning1918_Elev learn = new eLearning1918_Elev(u, itemi);
             Hide();
             learn.ShowDialog();
         }
@@ -89,11 +97,11 @@ namespace olimpiada_jud_2018
             
             bool areImagini = imagini.Length > 0;
             btnInapoi.Enabled = areImagini && indexGalerie > 0;
-            btnInainte.Enabled = areImagini && indexGalerie < imagini.Length - 2;
+            btnInainte.Enabled = areImagini && indexGalerie < imagini.Length - 1;
             progBar.Maximum = imagini.Length - 1;
 
             picSlideshow.Image = Imagine();
-            progBar.Value = indexGalerie + 1;
+            progBar.Value = indexGalerie;
         }
 
         private void btnInapoi_Click(object sender, EventArgs e)
